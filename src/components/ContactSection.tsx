@@ -17,14 +17,14 @@ const ContactSection = () => {
             Travaillons <span className="text-gradient">ensemble</span>
           </h2>
           <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-            En recherche d’une alternance de 12 mois Disponible dès maintenant.
+            Je recherche un stage ou une alternance et suis disponible dès maintenant.
           </p>
 
           <div className="inline-flex flex-col gap-4 text-left bg-secondary/40 border border-border rounded-xl px-8 py-6 w-full max-w-md">
             <h3 className="font-bold text-foreground text-lg mb-2">Me contacter :</h3>
 
             <a
-              href="mailto:aybmaarad@gmail.com"
+              href="mailto:ayoub.maarad@epitech.eu"
               className="flex items-center gap-3 text-foreground hover:text-primary transition-colors"
             >
               <span className="flex items-center justify-center w-9 h-9 rounded-md bg-primary/20 text-primary shrink-0">

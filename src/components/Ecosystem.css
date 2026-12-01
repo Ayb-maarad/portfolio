@@ -1,0 +1,11 @@
+.eco-canvas { width: 100%; background: #0e1726; overflow: hidden; }
+.eco-canvas > svg { display: block; width: 100%; height: auto; }
+.eco-node { cursor: pointer; outline: none; }
+.eco-name { text-anchor: middle; fill: #c5d7f3; font: 500 13px "IBM Plex Mono", "JetBrains Mono", monospace; }
+.eco-core .eco-name { fill: #cfe3ff; font-weight: 600; }
+.eco-node:hover .eco-top, .eco-node[aria-pressed="true"] .eco-top, .eco-node:focus-visible .eco-top { fill: #274669; stroke-width: 2; }
+.eco-node:focus-visible > rect:first-child { stroke: #e2eeff; stroke-dasharray: 3 3; }
+.eco-node:hover .eco-name, .eco-node:focus-visible .eco-name { fill: white; text-decoration: underline; }
+.eco-packet { animation: eco-flow 6s linear infinite; stroke-width: 2; }
+@keyframes eco-flow { to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { .eco-packet { animation: none; display: none; } }
