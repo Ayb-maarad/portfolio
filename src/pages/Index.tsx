@@ -1,15 +1,13 @@
 import { motion, MotionConfig } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowUpRight, Blocks, ChevronRight, CircuitBoard, CodeXml, CreditCard, FolderCode, Github, Layers3, Mail, MapPin, Maximize2, Minimize2, Minus, Menu, Network, PanelRight, Phone, X } from "lucide-react";
+import { ArrowUpRight, Blocks, ChevronRight, CircuitBoard, CreditCard, Github, Layers3, Mail, MapPin, Maximize2, Minimize2, Minus, Menu, Network, PanelRight, Phone, X } from "lucide-react";
 import Ecosystem from "@/components/Ecosystem";
 import ProjectDetails, { projects } from "@/components/ProjectsSection";
-import { domains, experiences, github, sections, skills } from "@/data/workspace";
+import { experiences, github, sections, skills } from "@/data/workspace";
 import "@/App.css";
 
-const intro = "Étudiant en Master 2 Architecte des systèmes d’informations et développeur web & mobile.";
 const descriptions: Record<string,ReactNode> = {
   overview: <strong>Étudiant en MSc2 Architecture des Systèmes d’Information à Epitech Lille, je recherche une alternance ou un stage en développement logiciel.<br/>Je suis disponible immédiatement.</strong>,
-  about:"Mon profil et les domaines qui orientent mon parcours.",
   skills:"Technologies, outils et méthodes utilisés dans mes projets.",
   projets:"Parcourez les réalisations et inspectez leur architecture.",
   experience:"Mon parcours professionnel.",
@@ -58,7 +56,6 @@ export default function Index(){
     requestAnimationFrame(() => document.getElementById("map-project-" + selected)?.focus());
   }
   const layoutMode = inspectedProject ? panelSize : "map";
-  const selectedPanel = inspectedProject && <section className="panel" aria-live="polite"><Heading icon={CircuitBoard}>Projet sélectionné</Heading><div key={inspectedProject.id} className="pad project-summary"><div className="node-type"><span><FolderCode size={19}/></span><small>{inspectedProject.category}</small></div><h3>{inspectedProject.title}</h3><p>{section === "overview" ? inspectedProject.description.split(/(?<=\.)\s+/, 1)[0] : inspectedProject.description}</p><Badges items={inspectedProject.tags}/><a className="text-link project-open" href={"#projets/"+inspectedProject.id}>Ouvrir la fiche projet <ChevronRight size={14}/></a></div></section>;
   return <div className="app-shell"><a href="#workspace" className="skip" onClick={e=>{e.preventDefault();document.getElementById("workspace")?.focus()}}>Aller au contenu</a>
     <header className="topbar">
       <button className="mobile-menu" aria-expanded={menu} aria-controls="explorer" aria-label="Navigation" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button>
@@ -89,7 +86,6 @@ export default function Index(){
               </div>
             </motion.section>}
           </MotionConfig>}
-          {section==="about"&&<><section className="panel"><Heading icon={CodeXml}>Ayoub Maarad</Heading><div className="pad"><p>{intro}</p><p>Je recherche un stage ou une alternance et suis disponible dès maintenant.</p><Badges items={domains.slice(1).map(d=>d.name)}/></div></section>{selectedPanel}</>}
           {section==="skills"&&<section className="panel"><Heading icon={Blocks}>Répertoire technique</Heading>{skills.map(s=><div key={s.name} className="skill-row"><s.icon size={20}/><div><h3>{s.name}</h3><Badges items={s.items}/></div></div>)}</section>}
           {section==="experience" && (
             <section className="panel">

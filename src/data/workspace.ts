@@ -1,8 +1,7 @@
-import { LayoutDashboard, UserRound, Blocks, BriefcaseBusiness, Mail, Braces, Monitor, Server, Database, Workflow, Network, ShieldCheck, Wrench, ChartNoAxesCombined } from "lucide-react";
+import { LayoutDashboard, Blocks, BriefcaseBusiness, Mail, Braces, Monitor, Server, Database, Workflow, Network, ShieldCheck, Wrench, ChartNoAxesCombined } from "lucide-react";
 
 export const sections = [
   {id:"overview", label:"Vue d’ensemble", icon:LayoutDashboard},
-  {id:"about", label:"À propos", icon:UserRound},
   {id:"skills", label:"Compétences", icon:Blocks},
   {id:"experience", label:"Expérience", icon:BriefcaseBusiness},
   {id:"contact", label:"Contact", icon:Mail},
